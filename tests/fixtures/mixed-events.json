@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "logId": 101,
+      "name": "singleClick",
+      "params": {}
+    },
+    {
+      "logId": 102,
+      "name": "doubleClick"
+    },
+    {
+      "logId": 103,
+      "name": "rotation",
+      "params": {
+        "rotate_deg": 15
+      }
+    },
+    {
+      "logId": 104,
+      "name": "rotation",
+      "params": {
+        "rotate_deg": -30
+      }
+    },
+    {
+      "logId": 105,
+      "name": "futureEvent"
+    }
+  ],
+  "profile": "events",
+  "schema_version": 1
+}

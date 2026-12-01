@@ -1,0 +1,36 @@
+{
+  "type": "array",
+  "max_items": 50,
+  "items": {
+    "type": "object",
+    "fields": {
+      "logId": {
+        "type": "integer",
+        "min": 0,
+        "max": 10000
+      },
+      "name": {
+        "type": "enum",
+        "values": [
+          "singleClick",
+          "doubleClick",
+          "rotation",
+          "futureEvent"
+        ]
+      }
+    },
+    "optional_fields": {
+      "params": {
+        "type": "object",
+        "fields": {},
+        "optional_fields": {
+          "rotate_deg": {
+            "type": "integer",
+            "min": -360,
+            "max": 360
+          }
+        }
+      }
+    }
+  }
+}

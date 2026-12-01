@@ -202,3 +202,34 @@ This project is not affiliated with, endorsed by, or supported by TP-Link/Tapo. 
 - Prior public documentation of Tapo Android request signing: https://github.com/dimme/tapo-cli
 
 These references do not imply endorsement of this integration.
+
+
+## FixtureKit-powered event regression tests
+
+We use [IoT FixtureKit](https://github.com/FlyzDev/fixturekit) as a test-only
+dependency to build reproducible synthetic event fixtures. A single
+[projection policy](tests/fixture_sources/mixed-events-policy.json) handles
+clicks without parameters and rotations with integer degrees through strict
+optional fields. The [input](tests/fixture_sources/mixed-events.json) is
+entirely synthetic. The policy removes unselected metadata, preserves
+required event fields, and rejects present values that do not match their
+declared types. The actual event parser verifies the
+[generated fixture](tests/fixtures/mixed-events.json), including unknown
+events and rotation directions.
+
+Run the offline fixture tests with Python 3.12:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --no-deps --only-binary=:all: --require-hashes -r requirements-dev.txt
+iot-fixturekit tests/fixture_sources/mixed-events.json --policy tests/fixture_sources/mixed-events-policy.json --profile events > tests/fixtures/mixed-events.json
+iot-fixture-audit tests/fixtures/mixed-events.json
+python -m unittest discover -s fixturekit_tests -v
+```
+
+FixtureKit is not required by Home Assistant at runtime. This is not a full
+Tapo protocol schema: numeric strings and arbitrary future event names
+require explicitly reviewed policies. Use synthetic data only; projection
+and audit are not a privacy guarantee. This is first-party usage, not
+independent adoption or a live hardware validation.
