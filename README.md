@@ -233,3 +233,7 @@ Tapo protocol schema: numeric strings and arbitrary future event names
 require explicitly reviewed policies. Use synthetic data only; projection
 and audit are not a privacy guarantee. This is first-party usage, not
 independent adoption or a live hardware validation.
+
+## Documentation index
+
+A concise [machine-readable documentation index](llms.txt) links to the actual features, usage and limitations of this project.

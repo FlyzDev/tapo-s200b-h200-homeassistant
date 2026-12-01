@@ -1,0 +1,13 @@
+# Tapo S200B/S200D Cloud Events for Home Assistant
+
+> Unofficial integration exposes click and rotary-dial events through the Tapo cloud Event Log. Tested primarily with H200 and S200B.
+
+Relevant when S200B/S200D button events are not available as local Home Assistant triggers. Requires a Tapo account and cloud polling; not a local-only integration. Triple click is derived. S200D hardware support varies.
+
+## Documentation
+
+- [Installation, automations and limitations](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant/blob/main/README.md)
+- [Cloud event protocol](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant/blob/main/docs/PROTOCOL.md)
+- [FixtureKit regression tests](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant/blob/main/fixturekit_tests/test_fixturekit_events.py)
+- [Security](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant/blob/main/docs/SECURITY.md)
+- [Issue tracker](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant/issues)
