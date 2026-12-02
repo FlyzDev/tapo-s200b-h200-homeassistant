@@ -223,6 +223,15 @@ Home Assistant event bus. Repeated fresh records in a single poll emit
 once; events sharing a log ID but having different timestamps remain
 distinct. FixtureKit Alpha 9 is pinned for these development checks.
 
+The ordered response replay exercises the actual cloud client's event
+response parsing and integration event processing with synthetic HTTP
+responses, a strict session double and a mocked HA event bus. It checks
+startup history suppression, HTTP 503 recovery, out-of-order and duplicate
+records, HTTP 401 and malformed JSON rejection, and unexpected requests.
+It does not replay authentication, run the production polling loop, use a
+real HTTP transport or establish live device compatibility. No real
+diagnostics or credentials are needed.
+
 
 Run the offline fixture tests with Python 3.12:
 
