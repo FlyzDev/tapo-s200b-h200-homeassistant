@@ -11,3 +11,7 @@ revision. No checkout or network fetch is needed at test execution.
 It is not imported by the Home Assistant runtime. Synthetic fault frames
 are intentionally not projected; successful frames use explicit policies
 and audit the final response body. This is not a privacy guarantee.
+
+The offline provenance regression checks the pinned SHA-256 on every
+replay test run. An intentional source update requires a reviewed new
+revision and matching digest; do not change the digest to silence drift.
