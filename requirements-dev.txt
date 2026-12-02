@@ -1,1 +1,1 @@
-iot-fixturekit==0.1.0a8 --hash=sha256:34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab
+iot-fixturekit==0.1.0a9 --hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288
