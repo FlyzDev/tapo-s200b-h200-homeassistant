@@ -51,6 +51,30 @@ class ProjectedLifecycleTests(IsolatedAsyncioTestCase):
         await self.poll([self.raw[2], self.raw[1]])
         self.assertEqual(self.hass.bus.async_fire.call_count, 3)
 
+    async def test_neutral_rotation_at_shared_timestamp_is_ordered_and_deduplicated(self):
+        await self.poll([self.raw[0]])
+        events = [
+            {"logId": 203, "timestamp": 80, "name": "rotation", "params": {"rotate_deg": 0}},
+            {"logId": 201, "timestamp": 80, "name": "rotation"},
+            {"logId": 202, "timestamp": 80, "name": "rotation", "params": {}},
+        ]
+        before = copy.deepcopy(events)
+        projected = self.project(events)
+        self.assertEqual(projected, before)
+        self.assertEqual(events, before)
+        await self.poll(events + [copy.deepcopy(events[0])])
+        await self.poll(list(reversed(events)))
+        calls = self.hass.bus.async_fire.call_args_list
+        raw = [c.args[1] for c in calls if c.args[0] == "tapo_s200b_event"]
+        rotated = [c.args[1] for c in calls if c.args[0] == "tapo_s200b_rotated"]
+        self.assertEqual([item["log_id"] for item in raw], [201, 202, 203])
+        self.assertEqual(rotated, raw)
+        self.assertEqual([(item["action"], item["direction"], item["degrees"])
+                          for item in rotated], [("rotation", "none", 0)] * 3)
+        self.assertEqual([item["params"] for item in raw], [{}, {}, {"rotate_deg": 0}])
+        self.assertEqual(len(calls), 6)
+        namespace["_queue_click"].assert_not_called()
+
     async def test_reused_id_with_new_timestamp_is_distinct(self):
         await self.poll([self.raw[0]])
         event = copy.deepcopy(self.raw[0])
