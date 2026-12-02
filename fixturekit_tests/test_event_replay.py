@@ -10,8 +10,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import MagicMock
 
-from iot_fixturekit import build_fixture
-from iot_fixturekit.audit import audit_json
+from replay_contract import reviewed_json_frame, fault_frame
 from test_fixturekit_lifecycle import namespace, runtime
 from test_auth_lifecycle import cloud
 
@@ -63,9 +62,12 @@ class EventReplayTests(unittest.IsolatedAsyncioTestCase):
         namespace["_queue_click"].reset_mock()
 
     def frame(self, events):
-        projected = build_fixture(events, self.policy, profile="events")
-        self.assertEqual(audit_json(projected), [])
-        return (self.url, 200, json.dumps({"events": projected["data"]}))
+        frame = reviewed_json_frame(events, self.policy, profile="events", envelope="events")
+        return (self.url, frame.status, frame.body)
+
+    def fault(self, kind):
+        frame = fault_frame(kind)
+        return (self.url, frame.status, frame.body)
 
     def client(self, frames):
         session = ReplaySession(frames)
@@ -87,7 +89,7 @@ class EventReplayTests(unittest.IsolatedAsyncioTestCase):
         click = {"logId": 8, "timestamp": 30, "name": "doubleClick"}
         client, session = self.client([
             self.frame([old]),
-            (self.url, 503, "{}"),
+            self.fault("unavailable"),
             self.frame([click, fresh, copy.deepcopy(fresh), old]),
             self.frame([click, fresh, old]),
         ])
@@ -109,8 +111,8 @@ class EventReplayTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_unauthorized_and_malformed_responses_do_not_emit(self):
         client, session = self.client([
-            (self.url, 401, "{}"),
-            (self.url, 200, "{"),
+            self.fault("unauthorized"),
+            self.fault("malformed-json"),
             self.frame([]),
         ])
         with self.assertRaises(cloud.TapoTokenExpired):
