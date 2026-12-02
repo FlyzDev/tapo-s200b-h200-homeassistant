@@ -217,6 +217,13 @@ declared types. The actual event parser verifies the
 [generated fixture](tests/fixtures/mixed-events.json), including unknown
 events and rotation directions.
 
+The lifecycle regression extends the same synthetic policy with integer
+timestamps and runs the actual event processing functions with a mocked
+Home Assistant event bus. Repeated fresh records in a single poll emit
+once; events sharing a log ID but having different timestamps remain
+distinct. FixtureKit Alpha 8 is pinned for these development checks.
+
+
 Run the offline fixture tests with Python 3.12:
 
 ```sh

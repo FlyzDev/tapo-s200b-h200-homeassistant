@@ -233,7 +233,13 @@ async def _process_button_events(
         ),
         key=lambda item: (_event_timestamp(item), event_log_id(item) or 0),
     )
+    # The sorted batch may itself contain repeated fresh records.
+    # Keep the poll-local set separate from the bounded history cache.
+    emitted_keys = set()
     for item in fresh:
+        event_key = _event_key(item)
+        if event_key in emitted_keys:
+            continue
         payload = normalize_event(item, button)
         if payload is None:
             continue
@@ -245,7 +251,8 @@ async def _process_button_events(
             _queue_click(hass, runtime, button, 2)
         elif str(action).startswith("rotate_") or action == "rotation":
             hass.bus.async_fire(ROTATE_EVENT_NAME, payload)
-        _remember_event(runtime, key, _event_key(item))
+        emitted_keys.add(event_key)
+        _remember_event(runtime, key, event_key)
 
 
 async def _connect(
