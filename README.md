@@ -37,15 +37,16 @@ The relevant cloud sequence is documented in [docs/PROTOCOL.md](docs/PROTOCOL.md
 
 ## Installation
 
-### HACS custom repository
+### HACS
 
-1. In HACS, open **Integrations**.
-2. Add this repository as a **Custom repository** with category **Integration**.
-3. Install **Tapo S200B/S200D Cloud Events**.
-4. Restart Home Assistant.
-5. Go to **Settings → Devices & services → Add integration**.
-6. Search for **Tapo S200B/S200D Cloud Events**.
-7. Enter your Tapo account email and password.
+This integration is in the HACS default catalogue, so you do not need to add a custom repository.
+
+1. In HACS, search for **Tapo S200B/S200D Cloud Events**.
+2. Open it and select **Download**.
+3. Restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration**.
+5. Search for **Tapo S200B/S200D Cloud Events**.
+6. Enter your Tapo account email and password.
 
 ### Manual installation
 
